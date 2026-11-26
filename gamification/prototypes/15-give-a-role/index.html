@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Give Learners a Role — The Call</title>
+<!-- ?v= bumps the cache when the shared styling changes -->
+<link rel="stylesheet" href="../../shared/style.css?v=2">
+<style>
+  .toasts { bottom: 150px; }
+
+  /* The briefing: the only screen that explains anything */
+  .brief { display: flex; flex-direction: column; gap: 12px; }
+  .brief .who { font-size: 19px; font-weight: 800; color: var(--ink); }
+  .brief .who span { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-dim); margin-top: 2px; }
+  .brief .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .brief .list { border-radius: var(--r-sm); padding: 11px 13px; }
+  .brief .list.can { background: #EAFBF4; }
+  .brief .list.cannot { background: #FDECF0; }
+  .brief .list h4 {
+    margin: 0 0 7px; font-size: 10.5px; letter-spacing: .08em;
+    text-transform: uppercase; font-weight: 800;
+  }
+  .brief .list.can h4 { color: #0F8A68; }
+  .brief .list.cannot h4 { color: #B51C40; }
+  .brief .list ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .brief .list li { font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--ink); display: flex; gap: 7px; }
+  .brief .list li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; margin-top: 7px; }
+  .brief .list.can li::before { background: #12A177; }
+  .brief .list.cannot li::before { background: #B51C40; }
+  .brief .foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brief .foot .note { flex: 1 1 240px; font-size: 12.5px; color: var(--ink-dim); font-weight: 600; }
+
+  /* The call: one question, three answers, nothing else */
+  .deck { display: flex; flex-direction: column; gap: 9px; }
+  .deck .lead { font-size: 13px; font-weight: 700; color: var(--ink-dim); }
+  .deck .lead.warn { color: #B51C40; }
+  .opts { display: flex; flex-direction: column; gap: 7px; }
+  .opt {
+    font: inherit; text-align: left;
+    display: flex; align-items: center; gap: 11px;
+    font-size: 14px; font-weight: 700; color: var(--ink);
+    background: #fff; border: 2px solid var(--line-2); border-radius: var(--r-sm);
+    padding: 10px 13px; cursor: pointer;
+    transition: border-color .14s, background .14s, transform .14s;
+  }
+  .opt:hover:not(:disabled) { transform: translateX(2px); }
+  .opt:disabled { opacity: .5; cursor: default; }
+  .opt .txt { flex: 1; min-width: 0; line-height: 1.3; }
+  .opt .cost { flex: none; font-size: 12px; font-weight: 800; color: var(--ink-dim); }
+
+  /* What the option is, said in the role card's own words */
+  .opt .tag {
+    flex: none; font-size: 9.5px; font-weight: 800; letter-spacing: .06em;
+    text-transform: uppercase; padding: 5px 9px; border-radius: 999px;
+  }
+  .opt.yours { border-color: #9FE3C6; background: #F6FEFB; }
+  .opt.yours .tag { background: #D7F6EA; color: #0F8A68; }
+  .opt.yours:hover:not(:disabled) { border-color: #12A177; }
+  .opt.outside { border-color: #F3B9C7; background: #FFFAFB; }
+  .opt.outside .tag { background: #FBDCE4; color: #B51C40; }
+  .opt.outside:hover:not(:disabled) { border-color: #B51C40; }
+  .opt.slow { border-color: #F0D79B; background: #FFFDF7; }
+  .opt.slow .tag { background: #FBEDD1; color: #9A6B08; }
+  .opt.slow:hover:not(:disabled) { border-color: #9A6B08; }
+
+  .said {
+    font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ink);
+    background: var(--grey); border-left: 3px solid var(--blue);
+    border-radius: var(--r-sm); padding: 11px 13px;
+    animation: said-in .26s cubic-bezier(.2,.9,.3,1) both;
+  }
+  @keyframes said-in { from { opacity: 0; transform: translateY(6px); } }
+
+  #bottom { width: min(760px, 96vw); margin: 0 auto; flex: 0 0 auto; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+
+  @media (max-width: 720px) {
+    .brief .lists { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage"></div>
+
+<div class="ui-layer" id="ui">
+  <div class="col" id="col">
+    <div class="topbar" id="topbar" style="align-items:flex-start">
+      <div class="panel" style="max-width:min(460px,52vw)">
+        <div class="eyebrow" id="eyebrow"></div>
+        <div class="title" id="title"></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn ghost clickable" id="restart" type="button">Restart</button>
+    </div>
+
+    <div style="flex:1"></div>
+  </div>
+
+  <div class="panel clickable" id="bottom"></div>
+</div>
+
+<div class="loading" id="loading">Putting your headset on…</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>

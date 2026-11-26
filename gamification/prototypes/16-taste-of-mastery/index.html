@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Taste of Mastery — Two Collapses</title>
+<!-- ?v= bumps the cache when the shared styling changes -->
+<link rel="stylesheet" href="../../shared/style.css?v=2">
+<style>
+  .toasts { bottom: 150px; }
+
+  .deck { display: flex; flex-direction: column; gap: 9px; }
+  .deck .lead { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .deck .sub { font-size: 12.5px; font-weight: 600; color: var(--ink-dim); }
+
+  /* The watch beat: a caption, the reason under it, and a bar */
+  .cap { font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--ink); }
+  .why {
+    display: flex; gap: 9px; align-items: flex-start;
+    font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink-dim);
+    background: var(--grey); border-radius: var(--r-sm); padding: 9px 12px;
+  }
+  .why b {
+    flex: none; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--blue); margin-top: 2px;
+  }
+  .barline { height: 4px; border-radius: 999px; background: var(--line-2); overflow: hidden; }
+  .barline i { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
+
+  /* Your turn: three options, nothing else */
+  .opts { display: flex; flex-direction: column; gap: 7px; }
+  .opt {
+    font: inherit; text-align: left;
+    font-size: 14px; font-weight: 700; color: var(--ink);
+    background: #fff; border: 2px solid var(--line-2); border-radius: var(--r-sm);
+    padding: 11px 14px; cursor: pointer;
+    transition: border-color .14s, color .14s, transform .14s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); transform: translateX(2px); }
+  .opt:disabled { opacity: .5; cursor: default; }
+
+  .said {
+    font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ink);
+    background: var(--grey); border-left: 3px solid var(--blue);
+    border-radius: var(--r-sm); padding: 11px 13px;
+    animation: said-in .26s cubic-bezier(.2,.9,.3,1) both;
+  }
+  @keyframes said-in { from { opacity: 0; transform: translateY(6px); } }
+
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .row .grow { flex: 1 1 220px; min-width: 0; font-size: 12.5px; font-weight: 800; color: var(--blue); letter-spacing: .02em; }
+
+  #bottom { width: min(820px, 96vw); margin: 0 auto; flex: 0 0 auto; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage"></div>
+
+<div class="ui-layer" id="ui">
+  <div class="col" id="col">
+    <div class="topbar" id="topbar" style="align-items:flex-start">
+      <div class="panel" style="max-width:min(460px,52vw)">
+        <div class="eyebrow" id="eyebrow"></div>
+        <div class="title" id="title"></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn ghost clickable" id="restart" type="button">Restart</button>
+    </div>
+
+    <div style="flex:1"></div>
+  </div>
+
+  <div class="panel clickable" id="bottom"></div>
+</div>
+
+<div class="loading" id="loading">Getting there…</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
